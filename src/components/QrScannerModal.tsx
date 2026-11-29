@@ -9,8 +9,15 @@ interface QrScannerModalProps {
   onClose: () => void;
 }
 
+const PUBLIC_SHARED_APP_URL =
+  'https://ais-pre-gblszcunsp7q4v6j4shavz-214934935224.asia-southeast1.run.app';
+
 const DEFAULT_SHARE_URL =
-  typeof window !== 'undefined' ? window.location.origin + window.location.pathname : '';
+  typeof window !== 'undefined'
+    ? window.location.hostname.startsWith('ais-dev-')
+      ? PUBLIC_SHARED_APP_URL
+      : window.location.origin + window.location.pathname
+    : PUBLIC_SHARED_APP_URL;
 
 export const QrScannerModal: React.FC<QrScannerModalProps> = ({ isOpen, onClose }) => {
   const [targetUrl, setTargetUrl] = useState(DEFAULT_SHARE_URL);

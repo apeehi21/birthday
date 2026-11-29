@@ -25,5 +25,44 @@
   <body class="bg-[#F7E8EE] text-[#3D3438] antialiased selection:bg-[#F2A6BD]/40">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Automatic fallback when hosted directly on GitHub Pages from the raw repository branch (main/root)
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (root && root.children.length === 0) {
+            var base = window.location.hostname.endsWith('github.io') ? './public/' : './';
+            // Fix relative asset paths inside the page when served from repo root on GitHub Pages
+            if (base === './public/') {
+              var origCreate = document.createElement.bind(document);
+              new MutationObserver(function (mutations) {
+                mutations.forEach(function (m) {
+                  m.addedNodes.forEach(function (node) {
+                    if (node.nodeType === 1) {
+                      var els = [node].concat(Array.from(node.querySelectorAll ? node.querySelectorAll('img,audio,source') : []));
+                      els.forEach(function (el) {
+                        var s = el.getAttribute && el.getAttribute('src');
+                        if (s && s.indexOf('assets/') === 0) {
+                          el.setAttribute('src', 'public/' + s);
+                        }
+                      });
+                    }
+                  });
+                });
+              }).observe(document.body, { childList: true, subtree: true });
+            }
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = base + 'assets/app.bundle.css';
+            document.head.appendChild(link);
+
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = base + 'assets/app.bundle.js';
+            document.body.appendChild(script);
+          }
+        }, 250);
+      });
+    </script>
   </body>
 </html>

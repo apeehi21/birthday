@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -15,48 +15,50 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build_and_deploy:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - name: Prepare static site folder from prebuilt bundle
+        run: |
+          mkdir -p _site
+          cp -r public/* _site/
+          cat << 'EOF' > _site/index.html
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="UTF-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+              <title>Happy Birthday Bathinaaa — A Special Surprise</title>
+              <meta name="description" content="An interactive pink-blush birthday surprise scrapbook, animated envelope, Hinglish personal letter, and polaroid photo gallery dedicated to Janvi." />
+              <link rel="preconnect" href="https://fonts.googleapis.com" />
+              <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+              <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rubik:ital,wght@0,700;0,800;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+              <link rel="stylesheet" href="./assets/app.bundle.css" />
+              <script type="module" src="./assets/app.bundle.js"></script>
+            </head>
+            <body class="bg-[#F7E8EE] text-[#3D3438] antialiased selection:bg-[#F2A6BD]/40">
+              <div id="root"></div>
+            </body>
+          </html>
+          EOF
+          touch _site/.nojekyll
 
-      - name: Install dependencies
-        run: npm install --legacy-peer-deps
-
-      - name: Build static site
-        run: npm run build
-
-      - name: Add .nojekyll
-        run: touch dist/.nojekyll
-
-      - name: Deploy dist to gh-pages branch
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          force_orphan: true
-
-      - name: Setup Pages (if GitHub Actions source is enabled)
-        id: pages_setup
-        continue-on-error: true
+      - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
       - name: Upload artifact
-        if: steps.pages_setup.outcome == 'success'
-        continue-on-error: true
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: './_site'
 
       - name: Deploy to GitHub Pages
-        if: steps.pages_setup.outcome == 'success'
-        continue-on-error: true
+        id: deployment
         uses: actions/deploy-pages@v4
