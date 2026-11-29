@@ -1,0 +1,6 @@
+{
+  "name": "Happy Birthday Bathinaaa — Pink Blush Surprise",
+  "description": "An interactive pink-blush birthday surprise scrapbook, animated envelope, Hinglish personal letter, and polaroid photo gallery dedicated to Janvi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
