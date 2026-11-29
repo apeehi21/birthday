@@ -96,16 +96,16 @@ export default function App() {
       {/* Persistent Looping Background Audio */}
       <audio ref={audioRef} src={BGM_AUDIO_SRC} loop preload="auto" />
 
-      {/* Top-Right Floating Action Controls: QR Scanner Card Button + Song ON/OFF Toggle */}
-      <div className="fixed top-3 right-3 z-40 flex items-center gap-2 sm:top-4 sm:right-5">
+      {/* Top-Right Floating Action Controls: Invisible in background, still clickable */}
+      <div className="fixed top-3 right-3 z-40 flex items-center gap-2 opacity-0 sm:top-4 sm:right-5">
         <button
           type="button"
           onClick={() => setIsQrModalOpen(true)}
           aria-label="Open website QR code scanner card"
-          className="font-bubble inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-[#b57a93] bg-white/90 px-3.5 py-2 text-xs font-bold text-[#6c4254] shadow-[0_4px_14px_rgba(138,86,110,0.22)] backdrop-blur-xs transition-transform duration-150 hover:scale-105 active:scale-95 sm:px-4 sm:py-2 sm:text-sm whitespace-nowrap shrink-0"
+          className="font-bubble inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold opacity-0 sm:px-4 sm:py-2 sm:text-sm whitespace-nowrap shrink-0"
         >
-          <QrCode className="h-4 w-4 text-[#d85c88]" />
-          <span>QR Scanner</span>
+          <QrCode className="h-4 w-4 opacity-0" />
+          <span className="opacity-0">QR Scanner</span>
         </button>
 
         {musicStarted && (
@@ -113,17 +113,17 @@ export default function App() {
             type="button"
             onClick={toggleMusic}
             aria-label={isMusicPlaying ? 'Turn off background song' : 'Turn on background song'}
-            className="font-bubble inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-[#b57a93] bg-white/90 px-3.5 py-2 text-xs font-bold text-[#6c4254] shadow-[0_4px_14px_rgba(138,86,110,0.22)] backdrop-blur-xs transition-transform duration-150 hover:scale-105 active:scale-95 sm:px-4 sm:py-2 sm:text-sm whitespace-nowrap shrink-0"
+            className="font-bubble inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold opacity-0 sm:px-4 sm:py-2 sm:text-sm whitespace-nowrap shrink-0"
           >
             {isMusicPlaying ? (
               <>
-                <Volume2 className="h-4 w-4 text-[#d85c88] animate-pulse" />
-                <span>Song: ON</span>
+                <Volume2 className="h-4 w-4 opacity-0" />
+                <span className="opacity-0">Song: ON</span>
               </>
             ) : (
               <>
-                <VolumeX className="h-4 w-4 text-[#8c6b79]" />
-                <span>Song: OFF</span>
+                <VolumeX className="h-4 w-4 opacity-0" />
+                <span className="opacity-0">Song: OFF</span>
               </>
             )}
           </button>
