@@ -26,7 +26,7 @@ type SceneId =
   | 'letter'
   | 'gallery';
 
-const BGM_AUDIO_SRC = '/assets/aistudio/ReelAudio-81828_291fa337.mp3';
+const BGM_AUDIO_SRC = 'assets/aistudio/ReelAudio-81828_291fa337.mp3';
 
 export default function App() {
   const [scene, setScene] = useState<SceneId>('countdown');
